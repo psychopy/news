@@ -8,6 +8,19 @@ const olderBtn = document.getElementById("older");
 let newsItems = [];
 let ii = 0; // index into newsItems; 0 is the most recent
 
+// Resize the iframe to fit its content (items are same-origin so we can measure them)
+function fitFrameToContent() {
+    const doc = frame.contentDocument;
+    if (!doc || !doc.documentElement) return;
+    frame.style.height = "0px"; // let it shrink if the new item is shorter
+    frame.style.height = doc.documentElement.scrollHeight + "px";
+}
+frame.addEventListener("load", () => {
+    fitFrameToContent();
+    // re-fit when the item's text reflows (e.g. window resized) or images load
+    new ResizeObserver(fitFrameToContent).observe(frame.contentDocument.body);
+});
+
 function showItem(index) {
     if (newsItems.length === 0) {
         newerBtn.disabled = true;

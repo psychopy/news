@@ -99,8 +99,11 @@ body {
 }
 
 #content{
-  width:920px;/*change the value to suite ur need*/
-  margin:0 auto;/*this will center ur content*/
+  width: 100%;
+  max-width: 920px; /* shrinks to fit narrow windows, capped for readability */
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
 }
 
 @media (max-width: 600px) {
